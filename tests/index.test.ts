@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { sayHello } from '../src/index.js';
-import { ERROR_MESSAGES } from '../src/assets/error-msg.js';
+import { describe, expect, it } from "vitest";
+import { sayHello } from "../src/index.js";
+import { ERROR_MESSAGES } from "../src/assets/error-msg.js";
 
 // describe groups related tests, it defines a case, and expect checks the result.
 describe("tests for sayHello function", () => {
@@ -15,10 +15,15 @@ describe("tests for sayHello function", () => {
     [12, "a number"],
     [true, "a boolean"],
     [null, "null"],
-    [{name: "goat"}, "an object"],
+    [{ name: "goat" }, "an object"],
     [["x", "y"], "an array"],
-  ])("throws an error if %s (%s) is passed", (input: unknown, _description: string) => {
-    // every non-string input should trigger the same validation error.
-    expect(() => sayHello(input as string)).toThrow(ERROR_MESSAGES.stringError);
-  });
+  ])(
+    "throws an error if %s (%s) is passed",
+    (input: unknown, _description: string) => {
+      // every non-string input should trigger the same validation error.
+      expect(() => sayHello(input as string)).toThrow(
+        ERROR_MESSAGES.stringError,
+      );
+    },
+  );
 });
